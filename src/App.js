@@ -12,6 +12,7 @@ const ChristmasGreeting = () => {
   const [clickCount, setClickCount] = useState(0);
   const [stars, setStars] = useState([]);
   const [balloons, setBalloons] = useState([]);
+  const audioRef = React.useRef(null);
 
   // Generate twinkling stars
   useEffect(() => {
@@ -155,7 +156,17 @@ const ChristmasGreeting = () => {
   };
 
   const toggleMusic = () => {
-    setMusicPlaying(!musicPlaying);
+    if (audioRef.current) {
+      if (musicPlaying) {
+        audioRef.current.pause();
+        setMusicPlaying(false);
+      } else {
+        audioRef.current.play().catch(err => {
+          console.log('Audio play failed:', err);
+        });
+        setMusicPlaying(true);
+      }
+    }
   };
 
   return (
@@ -792,6 +803,16 @@ const ChristmasGreeting = () => {
         </div>
       ))}
 
+      {/* Background Music */}
+      <audio 
+        ref={audioRef} 
+        loop 
+        preload="auto"
+      >
+        <source src="/jingle-bells.mp3" type="audio/mpeg" />
+        <source src="/jingle-bells.mp3" type="audio/mpeg"  />
+      </audio>
+
       {/* Flying Santa */}
       {santaFlying && (
         <div className="flying-santa">
@@ -957,8 +978,8 @@ const ChristmasGreeting = () => {
           <button className="surprise-btn" onClick={handleSurprise}>
             {clickCount === 0 && 'Click for a Surprise 🎁'}
             {clickCount === 1 && '🎉 Wow! Click Again! 🎉'}
-            {clickCount === 2 && '✨ More Magic Awaits! Click Again✨'}
-            {clickCount === 3 && '🎊 One More Time! Click Again 🎊'}
+            {clickCount === 2 && '✨ More Magic Awaits! ✨'}
+            {clickCount === 3 && '🎊 One More Time! 🎊'}
             {clickCount >= 4 && '🌟 Ultimate Magic Unlocked! 🌟'}
           </button>
           
